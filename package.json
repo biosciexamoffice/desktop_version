@@ -1,6 +1,6 @@
 {
   "name": "examoffice-desktop",
-  "version": "0.1.1",
+  "version": "0.1.1.1",
   "description": "Electron wrapper for the Exam Office platform",
   "main": "main.js",
   "author": "",
