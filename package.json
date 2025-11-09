@@ -1,0 +1,74 @@
+{
+  "name": "examoffice-desktop",
+  "version": "0.1.0",
+  "description": "Electron wrapper for the Exam Office platform",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "build:client": "cd ../client && cross-env BUILD_TARGET=electron npm run build",
+    "start": "npm run build:client && electron .",
+    "dev": "npm run start",
+    "package": "npm run build:client && electron-builder"
+  },
+  "dependencies": {
+    "electron-log": "^5.1.4",
+    "electron-updater": "^6.3.0",
+    "get-port": "^7.1.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "electron": "^31.0.2",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.examoffice.desktop",
+    "productName": "JOSTUM Exam Office",
+    "icon": "build/icon.png",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      ".env.desktop",
+      "build/icon.png",
+      "package.json",
+      "node_modules/**/*",
+      {
+        "from": "../client/dist",
+        "to": "client/dist",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "../server",
+        "to": "server",
+        "filter": [
+          "**/*",
+          "!**/.git/**",
+          "!cache-data/**"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png"
+    }
+  }
+}
