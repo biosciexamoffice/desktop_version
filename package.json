@@ -1,6 +1,6 @@
 {
   "name": "examoffice-desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Electron wrapper for the Exam Office platform",
   "main": "main.js",
   "author": "",
@@ -26,6 +26,14 @@
     "productName": "JOSTUM Exam Office",
     "icon": "build/icon.png",
     "asar": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "biosciexamoffice",
+        "repo": "desktop_version",
+        "releaseType": "draft"
+      }
+    ],
     "files": [
       "main.js",
       "preload.js",
